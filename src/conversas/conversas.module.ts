@@ -1,11 +1,19 @@
 import { Module } from '@nestjs/common';
-import { ConversasService } from './conversas.service';
+
 import { ConversasController } from './conversas.controller';
+import { ConversasService } from './conversas.service';
+
 import { PrismaService } from 'src/database/prisma.service';
-import { UsuariosService } from 'src/usuarios/usuarios.service';
+
+import { UsuariosModule } from 'src/usuarios/usuarios.module';
 
 @Module({
+  imports: [UsuariosModule],
   controllers: [ConversasController],
-  providers: [ConversasService, PrismaService, UsuariosService],
+  providers: [
+    ConversasService,
+    PrismaService,
+  ],
+  exports: [ConversasService],
 })
 export class ConversasModule {}

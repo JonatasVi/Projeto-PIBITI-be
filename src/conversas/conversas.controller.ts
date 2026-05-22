@@ -22,7 +22,7 @@ export class ConversasController {
   @ApiOperation({ summary: 'Listar todas as mensagens de uma conversa' })
   @Get(':id/mensagens')
   findAllMessages(@Param('id') id: string) {
-    return 'Não realizado ainda';
+    return this.conversasService.findMessagesByConversation(+id);
   }
 
   @ApiOperation({ summary: 'Obter informações de uma conversa' })
